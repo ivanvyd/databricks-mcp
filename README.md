@@ -116,7 +116,11 @@ The server will start and communicate via stdio, ready for MCP client integratio
        "databricks": {
          "command": "cmd",
          "args": ["/c", "C:\\path\\to\\databricksmcp\\scripts\\databricks-mcp.cmd"],
-         "cwd": "C:\\path\\to\\databricksmcp"
+         "env": {
+           "DATABRICKS_HOST": "your-workspace.cloud.databricks.com",
+           "DATABRICKS_TOKEN": "your-personal-access-token-here",
+           "DATABRICKS_HTTP_PATH": "/sql/1.0/warehouses/your-warehouse-id"
+         }
        }
      }
    }
@@ -128,7 +132,12 @@ The server will start and communicate via stdio, ready for MCP client integratio
      "mcpServers": {
        "databricks": {
          "command": "/path/to/databricksmcp/scripts/databricks-mcp.sh",
-         "cwd": "/path/to/databricksmcp"
+         "cwd": "/path/to/databricksmcp",
+         "env": {
+            "DATABRICKS_HOST": "your-workspace.cloud.databricks.com",
+            "DATABRICKS_TOKEN": "your-personal-access-token-here",
+            "DATABRICKS_HTTP_PATH": "/sql/1.0/warehouses/your-warehouse-id"
+         }
        }
      }
    }
@@ -140,11 +149,16 @@ The server will start and communicate via stdio, ready for MCP client integratio
 2. Configure server in settings:
    ```json
    {
-     "mcp.servers": {
+     "mcpServers": {
        "databricks": {
-         "command": "python",
-         "args": ["mcp_server.py"],
-         "cwd": "/path/to/databricksmcp"
+         "command": "cmd",
+         "args": ["/c", "C:\\path\\to\\databricksmcp\\scripts\\databricks-mcp.cmd"],
+         "args": [],
+         "env": {
+           "DATABRICKS_HOST": "your-workspace.cloud.databricks.com",
+           "DATABRICKS_TOKEN": "your-personal-access-token-here",
+           "DATABRICKS_HTTP_PATH": "/sql/1.0/warehouses/your-warehouse-id"
+         }
        }
      }
    }
